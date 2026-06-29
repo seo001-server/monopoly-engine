@@ -1,37 +1,48 @@
+import { useState } from "react";
+
 import { createGameState } from "./engine/createGameState";
+import { nextPlayer } from "./engine/rules/turn";
+import { getCurrentPlayer } from "./engine/rules/helpers";
 
 export default function Game() {
+  const [gameState, setGameState] = useState(() => createGameState());
 
-    const gameState = createGameState();
+  const currentPlayer = getCurrentPlayer(gameState);
 
-    return (
+  function handleNextTurn() {
+    setGameState(nextPlayer(gameState));
+  }
 
-        <div>
+  return (
+    <div style={{ padding: "24px" }}>
+      <h1>🎲 Richman Web</h1>
 
-            <h1>Richman Web</h1>
+      <hr />
 
-            <h2>Round {gameState.round}</h2>
+      <h2>Round {gameState.round}</h2>
 
-            <hr />
+      <p>
+        <strong>Current Player：</strong>
+        {currentPlayer.name}
+      </p>
 
-            {gameState.players.map(player => (
+      <hr />
 
-                <div key={player.id}>
+      {gameState.players.map((player) => (
+        <div key={player.id}>
+          <h3>{player.name}</h3>
 
-                    <h3>{player.name}</h3>
+          <p>💰 Money：{player.money}</p>
 
-                    <div>Money: {player.money}</div>
+          <p>📍 Position：{player.position}</p>
 
-                    <div>Position: {player.position}</div>
-
-                    <hr />
-
-                </div>
-
-            ))}
-
+          <hr />
         </div>
+      ))}
 
-    );
-
+      <button onClick={handleNextTurn}>
+        Next Turn
+      </button>
+    </div>
+  );
 }
