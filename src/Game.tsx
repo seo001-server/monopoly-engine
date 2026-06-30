@@ -1,48 +1,146 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
-import { createGameState } from "./engine/createGameState";
-import { nextPlayer } from "./engine/rules/turn";
-import { getCurrentPlayer } from "./engine/rules/helpers";
+import { createGameEngine } from "./engine/createGameEngine";
+
+import { CommandType } from "@/engine/commands";
+
+import { getCurrentPlayer } from "@/engine/rules/helpers";
 
 export default function Game() {
-  const [gameState, setGameState] = useState(() => createGameState());
 
-  const currentPlayer = getCurrentPlayer(gameState);
+    const engine = useMemo(
+        () => createGameEngine(),
+        []
+    );
 
-  function handleNextTurn() {
-    setGameState(nextPlayer(gameState));
-  }
+    const [gameState, setGameState] = useState(
+        engine.getState()
+    );
 
-  return (
-    <div style={{ padding: "24px" }}>
-      <h1>🎲 Richman Web</h1>
+    useEffect(() => {
 
-      <hr />
+        return engine.subscribe(setGameState);
 
-      <h2>Round {gameState.round}</h2>
+    }, [engine]);
 
-      <p>
-        <strong>Current Player：</strong>
-        {currentPlayer.name}
-      </p>
+    const currentPlayer =
+        getCurrentPlayer(gameState);
 
-      <hr />
+    function handleNextTurn() {
 
-      {gameState.players.map((player) => (
-        <div key={player.id}>
-          <h3>{player.name}</h3>
+        engine.dispatch({
 
-          <p>💰 Money：{player.money}</p>
+            type: CommandType.NEXT_TURN,
 
-          <p>📍 Position：{player.position}</p>
+        });
 
-          <hr />
+    }
+    function handleRollDice(){
+
+        engine.dispatch({
+    
+            type:
+    
+            CommandType.ROLL_DICE
+    
+        });
+    
+    }
+
+    return (
+
+        <div style={{ padding: 24 }}>
+
+            <h1>Richman Web</h1>
+
+            <h2>
+
+                Round {gameState.round}
+
+            </h2>
+
+            <h3>
+
+                Current Player：
+
+                {currentPlayer.name}
+
+            </h3>
+
+            <h2>
+
+🎲
+
+{
+
+gameState.lastDice ??
+
+"-"
+
+}
+
+</h2>
+
+            <hr />
+
+            {
+
+                gameState.players.map(player => (
+
+                    <div key={player.id}>
+
+                        <h3>
+
+                            {player.name}
+
+                        </h3>
+
+                        <div>
+
+                            Money：
+
+                            {player.money}
+
+                        </div>
+
+                        <div>
+
+                            Position：
+
+                            {player.position}
+
+                        </div>
+
+                        <hr />
+
+                    </div>
+
+                ))
+
+            }
+
+            <button
+
+                onClick={handleNextTurn}
+
+            >
+
+                Next Turn
+
+            </button>
+
+            <button
+
+            onClick={handleRollDice}
+
+            >
+
+            Roll Dice
+
+            </button>
+
         </div>
-      ))}
 
-      <button onClick={handleNextTurn}>
-        Next Turn
-      </button>
-    </div>
-  );
+    );
+
 }
