@@ -1,0 +1,111 @@
+.game-hud {
+  align-items: stretch;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  bottom: 1rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  gap: 0.25rem;
+  left: 50%;
+  max-width: min(100% - 2rem, 520px);
+  padding: 0.35rem;
+  position: fixed;
+  transform: translateX(-50%);
+  z-index: 100;
+}
+
+.game-hud__btn {
+  align-items: center;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--radius-md) !important;
+  color: var(--color-text) !important;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  font-weight: 400 !important;
+  gap: 0.125rem;
+  min-width: 0;
+  padding: 0.45rem 0.25rem !important;
+  position: relative;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.game-hud__btn:hover:not(:disabled) {
+  background: #f2f2f0 !important;
+  border-color: #e4e4e0 !important;
+  color: var(--color-text) !important;
+}
+
+.game-hud__btn--active {
+  background: #ececea !important;
+  border-color: #d8d8d4 !important;
+}
+
+.game-hud__btn--pulse {
+  animation: hud-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes hud-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(26 26 24 / 8%);
+  }
+
+  50% {
+    box-shadow: 0 0 0 4px rgb(26 26 24 / 10%);
+  }
+}
+
+.game-hud__icon {
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.game-hud__label {
+  color: var(--color-text-muted);
+  font-size: 0.625rem;
+  letter-spacing: 0.02em;
+}
+
+.game-hud__badge {
+  background: var(--color-danger);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  height: 0.875rem;
+  line-height: 0.875rem;
+  min-width: 0.875rem;
+  padding: 0 0.2rem;
+  position: absolute;
+  right: 0.35rem;
+  top: 0.25rem;
+  text-align: center;
+}
+
+.game-hud__dice-actions {
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+
+.game-hud__btn--disabled,
+.game-hud__btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.hud-drawer__body .property-actions__empty {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  margin: 0;
+  text-align: center;
+}

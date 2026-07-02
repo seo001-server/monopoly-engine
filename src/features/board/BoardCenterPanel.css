@@ -1,0 +1,27 @@
+.board-center {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  max-width: 26rem;
+  pointer-events: auto;
+  width: 100%;
+}
+
+.board-center__header {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  justify-content: center;
+}
+
+.board-center__round {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.board-center__phase {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}

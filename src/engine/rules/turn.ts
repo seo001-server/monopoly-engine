@@ -1,16 +1,43 @@
-import type { GameState } from "../../models/GameState";
+import { Phase } from "@/engine/domain/Phase";
+import { PlayerStatus } from "@/engine/domain/Player";
 
-export function nextPlayer(state: GameState): GameState {
-  const nextIndex = (state.currentPlayerIndex + 1) % state.players.length;
+import type { GameState } from "@/engine/domain/GameState";
+
+export function nextTurn(state: GameState): GameState {
+  if (state.victory) {
+    return state;
+  }
+
+  const playerCount = state.players.length;
+  const currentIndex = state.players.findIndex(
+    (player) => player.id === state.turn.currentPlayerId
+  );
+
+  let nextIndex = currentIndex;
+
+  for (let step = 0; step < playerCount; step += 1) {
+    nextIndex = (nextIndex + 1) % playerCount;
+
+    if (
+      state.players[nextIndex]?.status === PlayerStatus.Active
+    ) {
+      break;
+    }
+  }
 
   const nextRound =
-    nextIndex === 0
-      ? state.round + 1
-      : state.round;
+    nextIndex <= currentIndex
+      ? state.turn.round + 1
+      : state.turn.round;
 
   return {
     ...state,
-    currentPlayerIndex: nextIndex,
-    round: nextRound,
+    phase: Phase.WAIT_ROLL,
+    dice: null,
+    turn: {
+      round: nextRound,
+      currentPlayerId: state.players[nextIndex].id,
+      consecutiveDoubles: 0,
+    },
   };
 }

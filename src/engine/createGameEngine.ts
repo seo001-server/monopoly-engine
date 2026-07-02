@@ -1,7 +1,21 @@
 import { GameEngineImpl } from "./GameEngineImpl";
 
-export function createGameEngine() {
+import type { GameConfig } from "./createGameState";
+import type { GameState } from "@/engine/domain/GameState";
+import type { GameEngineExtended } from "./GameEngineExtended";
 
-    return new GameEngineImpl();
+export function createGameEngine(
+  config: GameConfig = {}
+): GameEngineExtended {
+  return new GameEngineImpl(config);
+}
 
+export function createGameEngineFromState(
+  state: GameState,
+  config: Omit<GameConfig, "initialState" | "seed"> = {}
+): GameEngineExtended {
+  return new GameEngineImpl({
+    ...config,
+    initialState: state,
+  });
 }

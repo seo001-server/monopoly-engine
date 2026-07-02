@@ -1,0 +1,59 @@
+.game-controls {
+  left: 0.75rem;
+  position: fixed;
+  top: 0.75rem;
+  z-index: 160;
+}
+
+.game-controls__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.game-controls__buttons button {
+  background: rgba(20, 24, 32, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.4rem;
+  color: #f5f5f5;
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 0.35rem 0.55rem;
+}
+
+.game-controls__buttons button:hover:not(:disabled) {
+  background: rgba(40, 48, 64, 0.95);
+}
+
+.game-controls__buttons button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.game-controls__buttons .btn-secondary {
+  background: rgba(60, 64, 72, 0.9);
+}
+
+.game-controls__buttons .btn-danger {
+  background: rgba(120, 32, 32, 0.92);
+}
+
+.game-controls__message {
+  background: rgba(20, 24, 32, 0.92);
+  border-radius: 0.35rem;
+  color: #b8e994;
+  font-size: 0.75rem;
+  margin: 0.35rem 0 0;
+  padding: 0.25rem 0.5rem;
+}
+
+@media (min-width: 900px) {
+  .game-controls {
+    left: 1rem;
+    top: 1rem;
+  }
+
+  .game-controls__buttons button {
+    font-size: 0.8rem;
+  }
+}

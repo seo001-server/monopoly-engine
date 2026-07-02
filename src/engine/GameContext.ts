@@ -1,5 +1,9 @@
-import type { RandomService } from "./services";
+import type { RandomService } from "@/engine/services/RandomService";
+import type { Logger } from "@/engine/services/Logger";
+import type { Clock } from "@/engine/services/Clock";
 
 export interface GameContext {
-  random: RandomService;
+  readonly random: RandomService;
+  readonly logger: Logger;
+  readonly clock: Clock;
 }

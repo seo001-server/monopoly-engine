@@ -1,0 +1,7 @@
+.interaction-blocker {
+  background: rgb(26 26 24 / 18%);
+  cursor: wait;
+  inset: 0;
+  position: fixed;
+  z-index: 200;
+}

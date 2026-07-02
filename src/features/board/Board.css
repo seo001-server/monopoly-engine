@@ -1,0 +1,130 @@
+.board-viewport {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  width: 100%;
+}
+
+.board-viewport__inner {
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  min-height: 100%;
+  padding: 1rem;
+}
+
+.board {
+  --board-cell-size: 96px;
+  display: inline-block;
+  flex-shrink: 0;
+  min-width: min-content;
+}
+
+.board__grid {
+  background: var(--color-board-center);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 2px;
+  padding: 2px;
+  position: relative;
+}
+
+.board__cell {
+  height: var(--board-cell-size);
+  min-height: var(--board-cell-size);
+  min-width: var(--board-cell-size);
+  width: var(--board-cell-size);
+}
+
+.board__center {
+  align-items: center;
+  background: var(--color-board-center);
+  display: flex;
+  grid-column: 2 / -2;
+  grid-row: 2 / -2;
+  justify-content: center;
+  overflow: auto;
+  padding: 1.25rem;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.board-tile {
+  background: var(--color-tile-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  color: var(--color-tile-text);
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8125rem;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.board-tile--active {
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+  z-index: 1;
+}
+
+.board-tile--mortgaged {
+  opacity: 0.5;
+}
+
+.board-tile__header {
+  flex-shrink: 0;
+  height: 22%;
+  min-height: 10px;
+}
+
+.board-tile__body {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  justify-content: center;
+  padding: 4px;
+  text-align: center;
+}
+
+.board-tile__name {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-all;
+}
+
+.board-tile__price {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.board-tile__buildings {
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.board-tile__owner {
+  background: rgb(0 0 0 / 5%);
+  border-radius: 2px;
+  font-size: 0.6875rem;
+  padding: 0 4px;
+}
+
+.board-tile__tokens {
+  bottom: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  justify-content: center;
+  left: 4px;
+  position: absolute;
+  right: 4px;
+}

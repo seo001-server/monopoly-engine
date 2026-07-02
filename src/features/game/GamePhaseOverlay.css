@@ -1,0 +1,59 @@
+.phase-overlay {
+  inset: 0;
+  position: fixed;
+  z-index: 300;
+}
+
+.phase-overlay__backdrop {
+  background: rgb(0 0 0 / 28%);
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.phase-overlay__dialog {
+  left: 50%;
+  max-width: min(100% - 2rem, 380px);
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+}
+
+.phase-overlay__dialog .buy-dialog,
+.phase-overlay__dialog .airport-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+
+.phase-overlay__rent {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+}
+
+.phase-overlay__rent-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.phase-overlay__rent p {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.phase-overlay__rent strong {
+  color: var(--color-text);
+}

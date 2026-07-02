@@ -7,7 +7,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run",
+    "play": "tsx --tsconfig tsconfig.app.json scripts/play.ts",
+    "simulate": "tsx --tsconfig tsconfig.app.json scripts/simulate-games.ts",
+    "benchmark": "tsx --tsconfig tsconfig.app.json scripts/benchmark-dispatch.ts"
   },
   "dependencies": {
     "react": "^19.2.7",
@@ -20,7 +24,9 @@
     "@vitejs/plugin-react": "^6.0.2",
     "oxlint": "^1.69.0",
     "path": "^0.12.7",
+    "tsx": "^4.21.0",
     "typescript": "~6.0.2",
-    "vite": "^8.1.0"
+    "vite": "^8.1.0",
+    "vitest": "^4.0.18"
   }
 }

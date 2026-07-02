@@ -1,10 +1,11 @@
-import type { GameState } from "../../models/GameState";
-import type { Player } from "../../models/Player";
+import type { GameState } from "@/engine/domain/GameState";
+import type { Player } from "@/engine/domain/Player";
 
-export function getCurrentPlayer(
-  state: GameState
-): Player {
+export { getCurrentPlayer } from "../createGameState";
 
-  return state.players[state.currentPlayerIndex];
-
+export function findPlayer(
+  state: GameState,
+  playerId: number
+): Player | undefined {
+  return state.players.find((player) => player.id === playerId);
 }

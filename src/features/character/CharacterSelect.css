@@ -1,0 +1,107 @@
+.character-select {
+  min-height: 100vh;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.character-select__header {
+  text-align: center;
+}
+
+.character-select__title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.character-select__subtitle {
+  margin: 0.5rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.character-select__grid {
+  display: grid;
+  grid-template-columns: repeat(6, 160px);
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.character-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  width: 160px;
+  padding: 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.12s ease;
+}
+
+button.character-card:hover:not(:disabled) {
+  background: #f2f2f0;
+  border-color: #e4e4e0;
+  color: var(--color-text);
+  box-shadow: none;
+}
+
+button.character-card:active:not(:disabled) {
+  background: #ebebe8;
+  border-color: #deded9;
+  color: var(--color-text);
+  transform: scale(0.98);
+}
+
+button.character-card:focus-visible {
+  outline: 2px solid #d4d4d0;
+  outline-offset: 2px;
+}
+
+.character-card__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.character-card__name {
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.character-card__meta {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.character-card__title {
+  font-size: 0.8rem;
+  color: var(--color-text);
+}
+
+.character-card__quote {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}

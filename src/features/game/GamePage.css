@@ -1,0 +1,28 @@
+.game-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  padding: 0.75rem 0.75rem 5.5rem;
+}
+
+.game-page__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.game-page__ai-toast {
+  left: 50%;
+  position: fixed;
+  top: 0.75rem;
+  transform: translateX(-50%);
+  z-index: 150;
+}
+
+@media (min-width: 900px) {
+  .game-page {
+    padding: 1rem 1rem 5.5rem;
+  }
+}
